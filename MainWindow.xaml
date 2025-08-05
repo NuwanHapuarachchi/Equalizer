@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Equalizer.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Equalizer"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="FXSound Equalizer">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid Background="#FF1A1A1A">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Background="#FF0F0F0F" Padding="20,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="🎵" FontSize="24" Margin="0,0,10,0"/>
+                <TextBlock Text="FXSound" 
+                           FontSize="20" 
+                           FontWeight="Bold" 
+                           Foreground="#FFFF4757"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+            
+            <TextBlock Grid.Column="1" 
+                       Text="Professional Audio Equalizer" 
+                       FontSize="14" 
+                       Foreground="#FF999999"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+            
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <Button Content="💖" 
+                        Background="#FFFF4757" 
+                        Foreground="White"
+                        CornerRadius="15"
+                        Padding="15,8"
+                        Margin="5"
+                        FontWeight="Bold"/>
+                <Button Content="⚙️" 
+                        Background="#FF2F2F2F" 
+                        Foreground="White"
+                        CornerRadius="15"
+                        Padding="15,8"
+                        Margin="5"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Device Selection -->
+        <Grid Grid.Row="1" Padding="20,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <ComboBox Grid.Column="0" 
+                      Header="Input Device" 
+                      PlaceholderText="Select Input Device"
+                      Foreground="White"
+                      Background="#FF2F2F2F"
+                      Margin="0,0,10,0">
+                <ComboBoxItem Content="Microphone (Built-in)"/>
+                <ComboBoxItem Content="Line In"/>
+            </ComboBox>
+            
+            <ComboBox Grid.Column="1" 
+                      Header="Output Device" 
+                      PlaceholderText="Speaker (2- Realtek(R) Audio)"
+                      Foreground="White"
+                      Background="#FF2F2F2F"
+                      Margin="10,0,0,0">
+                <ComboBoxItem Content="Speaker (2- Realtek(R) Audio)" IsSelected="True"/>
+                <ComboBoxItem Content="Headphones"/>
+            </ComboBox>
+        </Grid>
+
+        <!-- Spectrum Analyzer -->
+        <Grid Grid.Row="2" Margin="20,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="120"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <!-- Real-time Spectrum Display -->
+            <Border Grid.Row="0" 
+                    Background="#FF0F0F0F" 
+                    CornerRadius="10" 
+                    Padding="20,10">
+                <Canvas Name="SpectrumCanvas" Height="100">
+                    <!-- Animated spectrum bars will be generated in code-behind -->
+                </Canvas>
+            </Border>
+
+            <!-- Equalizer Controls -->
+            <Grid Grid.Row="1" Margin="0,20,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Additional Controls -->
+                <Grid Grid.Row="0" Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Clarity -->
+                    <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                        <TextBlock Text="Clarity" Foreground="White" HorizontalAlignment="Center" FontSize="12"/>
+                        <Slider Orientation="Horizontal" 
+                                Width="120" 
+                                Minimum="0" 
+                                Maximum="100" 
+                                Value="50"
+                                Background="#FF2F2F2F"
+                                Foreground="#FFFF4757"
+                                Margin="0,5"/>
+                    </StackPanel>
+
+                    <!-- Ambience -->
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                        <TextBlock Text="Ambience" Foreground="White" HorizontalAlignment="Center" FontSize="12"/>
+                        <Slider Orientation="Horizontal" 
+                                Width="120" 
+                                Minimum="0" 
+                                Maximum="100" 
+                                Value="30"
+                                Background="#FF2F2F2F"
+                                Foreground="#FFFF4757"
+                                Margin="0,5"/>
+                    </StackPanel>
+
+                    <!-- Surround Sound -->
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                        <TextBlock Text="Surround Sound" Foreground="White" HorizontalAlignment="Center" FontSize="12"/>
+                        <Slider Orientation="Horizontal" 
+                                Width="120" 
+                                Minimum="0" 
+                                Maximum="100" 
+                                Value="0"
+                                Background="#FF2F2F2F"
+                                Foreground="#FFFF4757"
+                                Margin="0,5"/>
+                    </StackPanel>
+
+                    <!-- Dynamic Boost -->
+                    <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                        <TextBlock Text="Dynamic Boost" Foreground="White" HorizontalAlignment="Center" FontSize="12"/>
+                        <Slider Orientation="Horizontal" 
+                                Width="120" 
+                                Minimum="0" 
+                                Maximum="100" 
+                                Value="20"
+                                Background="#FF2F2F2F"
+                                Foreground="#FFFF4757"
+                                Margin="0,5"/>
+                    </StackPanel>
+
+                    <!-- Bass Boost -->
+                    <StackPanel Grid.Column="4" HorizontalAlignment="Center">
+                        <TextBlock Text="Bass Boost" Foreground="White" HorizontalAlignment="Center" FontSize="12"/>
+                        <Slider Orientation="Horizontal" 
+                                Width="120" 
+                                Minimum="0" 
+                                Maximum="100" 
+                                Value="40"
+                                Background="#FF2F2F2F"
+                                Foreground="#FFFF4757"
+                                Margin="0,5"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Main Equalizer Bands -->
+                <ScrollViewer Grid.Row="1" 
+                              HorizontalScrollBarVisibility="Auto" 
+                              VerticalScrollBarVisibility="Disabled"
+                              ZoomMode="Enabled">
+                    <ItemsControl Name="EqualizerBandsControl" 
+                                  ItemsSource="{x:Bind EqualizerBands}"
+                                  HorizontalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="15"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel HorizontalAlignment="Center">
+                                    <!-- Frequency Label -->
+                                    <TextBlock Text="{Binding Label}" 
+                                               Foreground="White" 
+                                               HorizontalAlignment="Center" 
+                                               FontSize="10"
+                                               Margin="0,0,0,10"/>
+                                    
+                                    <!-- Equalizer Slider -->
+                                    <Slider Value="{Binding Gain, Mode=TwoWay}"
+                                            Orientation="Vertical"
+                                            Height="200"
+                                            Width="40"
+                                            Minimum="-20"
+                                            Maximum="20"
+                                            TickFrequency="1"
+                                            IsThumbToolTipEnabled="True"
+                                            Margin="5,0"
+                                            Background="#FF1A1A1A"
+                                            Foreground="#FFFF4757"/>
+                                    
+                                    <!-- Gain Value -->
+                                    <TextBlock Text="{Binding Gain}" 
+                                               Foreground="#FFFF4757" 
+                                               HorizontalAlignment="Center" 
+                                               FontSize="10"
+                                               FontWeight="Bold"
+                                               Margin="0,10,0,0"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+
+        <!-- Presets -->
+        <Grid Grid.Row="3" Padding="20,10">
+            <StackPanel>
+                <TextBlock Text="Presets" 
+                           Foreground="White" 
+                           FontSize="16" 
+                           FontWeight="Bold"
+                           Margin="0,0,0,10"/>
+                
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" 
+                              VerticalScrollBarVisibility="Disabled">
+                    <ItemsControl ItemsSource="{x:Bind Presets}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Content="{Binding Name}"
+                                        Background="#FF2F2F2F"
+                                        Foreground="White"
+                                        BorderBrush="#FFFF4757"
+                                        BorderThickness="1"
+                                        CornerRadius="20"
+                                        Padding="20,8"
+                                        Margin="5"
+                                        FontWeight="SemiBold"
+                                        Click="PresetButton_Click"
+                                        Tag="{Binding}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel>
+        </Grid>
+
+        <!-- Footer -->
+        <Grid Grid.Row="4" Background="#FF0F0F0F" Padding="20,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <ToggleButton Content="🔊" 
+                              IsChecked="True"
+                              Background="#FF2F2F2F"
+                              Foreground="White"
+                              Padding="10"
+                              Margin="5"/>
+                <Slider Minimum="0" 
+                        Maximum="100" 
+                        Value="75"
+                        Width="100"
+                        Foreground="#FFFF4757"
+                        VerticalAlignment="Center"
+                        Margin="10,0"/>
+            </StackPanel>
+            
+            <TextBlock Grid.Column="1" 
+                       Text="Real-time Audio Processing Active" 
+                       Foreground="#FF00FF00"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontSize="12"/>
+            
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <Button Content="Reset" 
+                        Background="#FF444444"
+                        Foreground="White"
+                        CornerRadius="15"
+                        Padding="15,8"
+                        Margin="5"
+                        Click="ResetButton_Click"/>
+                <Button Content="Save" 
+                        Background="#FFFF4757"
+                        Foreground="White"
+                        CornerRadius="15"
+                        Padding="15,8"
+                        Margin="5"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

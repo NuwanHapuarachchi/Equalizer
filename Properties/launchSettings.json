@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Equalizer (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Equalizer (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
